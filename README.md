@@ -41,7 +41,7 @@ to floating halves.
 ## Install
 
 ```bash
-git clone https://github.com/YOUR-NAME/omarchy-snap.git
+git clone https://github.com/georgeantonopoulos/omarchy-snap.git
 cd omarchy-snap
 ./install.sh
 ```
