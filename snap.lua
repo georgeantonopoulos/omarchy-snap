@@ -1,4 +1,5 @@
--- Mouse-driven window snapping for Omarchy, Windows "Aero Snap" style.
+-- Mouse-driven auto-tiling for Omarchy: drop a window on a screen edge and the
+-- layout rearranges itself around it.
 --
 -- Hold SUPER and drag a window with the left mouse button. Where you drop it
 -- is what decides where it lands:
@@ -52,6 +53,11 @@ local settings = {
   -- fullscreen with SUPER + F).
   top_edge = "maximize",
 
+  -- Resize any window by dragging its edge with a plain left click. Omarchy
+  -- ships this off; it is on here because it is the other half of driving the
+  -- layout with the mouse. Set to false to go back to the Omarchy default.
+  resize_by_dragging_borders = true,
+
   -- Flash a small label naming the zone every time a window snaps.
   notify = false,
 }
@@ -63,8 +69,9 @@ hl.config({
     drag_threshold = settings.drag_threshold,
   },
   general = {
-    -- Resize any window by dragging its edge with a plain left click.
-    resize_on_border = true,
+    -- Never applies to fullscreen windows, layer surfaces or the lock screen:
+    -- Hyprland guards all three.
+    resize_on_border = settings.resize_by_dragging_borders,
     extend_border_grab_area = 15,
 
     -- Free-dragged floating windows snap against screen edges and each other.

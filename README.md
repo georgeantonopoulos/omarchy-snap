@@ -1,6 +1,6 @@
 # omarchy-snap
 
-Windows-style drag-to-snap for [Omarchy](https://omarchy.org/) / Hyprland.
+Mouse-driven auto-tiling for [Omarchy](https://omarchy.org/) / Hyprland.
 
 Hold `SUPER` and drag a window with the left mouse button. Where you drop it is
 what decides where it goes — no new keyboard shortcuts to learn.
@@ -33,9 +33,12 @@ screen, so there would be nowhere to put the other windows.
 Drop a floating window on any edge to hand it back to the tiling layout.
 A plain `SUPER` + click never snaps anything — the mouse has to actually move.
 
-Two extras come with it, both aimed at using Hyprland without shortcuts:
+Two extras come with it, both aimed at driving the layout with the mouse alone:
 resize any window by dragging its edge with a plain left click, and free-dragged
-floating windows snap against screen edges and each other.
+floating windows snap against screen edges and each other. Border dragging never
+applies to fullscreen windows, layer surfaces such as the bar, or the lock
+screen — Hyprland guards all three — so a screensaver or a fullscreen video is
+untouched.
 
 ## Requirements
 
@@ -65,6 +68,7 @@ Edit the `settings` table at the top of `~/.config/hypr/snap.lua`:
 | `drag_threshold` | `10` | pixels of movement before a click counts as a drag |
 | `tile_edges` | `true` | edges join the tiling layout; `false` makes floating halves |
 | `retile_others` | `true` | snapping pulls loose floating windows back into the layout |
+| `resize_by_dragging_borders` | `true` | resize windows by dragging their edge; `false` restores the Omarchy default |
 | `top_edge` | `"maximize"` | `"fullscreen"` covers the bar as well |
 | `notify` | `false` | flash a label naming the zone on every snap |
 
