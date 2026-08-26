@@ -5,6 +5,11 @@ Windows-style drag-to-snap for [Omarchy](https://omarchy.org/) / Hyprland.
 Hold `SUPER` and drag a window with the left mouse button. Where you drop it is
 what decides where it goes — no new keyboard shortcuts to learn.
 
+![Dragging windows onto screen edges to snap them](demo.gif)
+
+*Dropped on an edge, the window takes that half and the others retile into what
+is left. ([sharper version](demo.mp4))*
+
 ```
 +----------+---------------+----------+
 | corner   |   top edge    |   corner |   left / right . half the screen
