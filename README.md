@@ -54,12 +54,12 @@ cd omarchy-snap
 ./install.sh
 ```
 
-That copies `snap.lua` to `~/.config/hypr/` and appends `require("hypr.snap")`
+That copies `snap.lua` to `~/.config/hypr/plugin` and appends `require("plugin.snap")`
 to your `hyprland.lua` (backing it up first). Hyprland reloads on the spot.
 
 ## Settings
 
-Edit the `settings` table at the top of `~/.config/hypr/snap.lua`:
+Edit the `settings` table at the top of `~/.config/hypr/plugin/snap.lua`:
 
 | setting | default | what it does |
 | --- | --- | --- |
@@ -102,3 +102,4 @@ something else.
 ## License
 
 MIT
+
