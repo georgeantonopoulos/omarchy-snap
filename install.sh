@@ -10,19 +10,21 @@ src="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
   exit 1
 }
 
-cp "$src/snap.lua" "$hypr/snap.lua"
-echo "installed $hypr/snap.lua"
+# try to create the plugin directory
+mkdir "$hypr/plugin" >/dev/null 2>&1 || :
+cp "$src/snap.lua" "$hypr/plugin/snap.lua"
+echo "installed $hypr/plugin/snap.lua"
 
-if grep -q 'require("hypr.snap")' "$hypr/hyprland.lua"; then
+if grep -q 'require("plugin.snap")' "$hypr/hyprland.lua"; then
   echo "hyprland.lua already loads it"
 else
   cp "$hypr/hyprland.lua" "$hypr/hyprland.lua.bak.$(date +%s)"
   cat >> "$hypr/hyprland.lua" <<'LUA'
 
 -- Drag windows with the mouse and drop them on a screen edge to snap them.
-require("hypr.snap")
+require("plugin.snap")
 LUA
-  echo "added require(\"hypr.snap\") to hyprland.lua (backup written alongside it)"
+  echo "added require(\"plugin.snap\") to hyprland.lua (backup written alongside it)"
 fi
 
 hyprctl reload >/dev/null
